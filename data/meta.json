@@ -1,0 +1,33 @@
+{
+  "aoi_bbox_4326": [
+    -97.73,
+    30.232,
+    -97.71,
+    30.25
+  ],
+  "fetched_at_utc": "2026-06-21T11:05:17Z",
+  "counts": {
+    "parcels": 303,
+    "wetlands": 7,
+    "flood": 20,
+    "buildings": 935
+  },
+  "sources": {
+    "parcels": {
+      "name": "TCAD parcels",
+      "url": "https://services.arcgis.com/0L95CJ0VTaxqcmED/arcgis/rest/services/EXTERNAL_tcad_parcel/FeatureServer/0/query"
+    },
+    "wetlands": {
+      "name": "USFWS NWI (Esri USA_Wetlands)",
+      "url": "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/USA_Wetlands/FeatureServer/0/query"
+    },
+    "flood": {
+      "name": "FEMA NFHL (Esri USA_Flood_Hazard)",
+      "url": "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/USA_Flood_Hazard_Reduced_Set_gdb/FeatureServer/0/query"
+    },
+    "buildings": {
+      "name": "OpenStreetMap buildings (Overpass)",
+      "url": "https://overpass-api.de/api/interpreter"
+    }
+  }
+}

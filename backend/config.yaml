@@ -1,0 +1,38 @@
+# ---------------------------------------------------------------------------
+# Buildable Land Analysis - constraint & setback configuration
+#
+# Distances are GROUND distances in METRES. Change any value and restart the
+# API (or override per-request from the map's sliders) - no code edits needed.
+# Sources / reasoning for each default are in WRITEUP.md ("Setback choices").
+# ---------------------------------------------------------------------------
+
+setbacks:
+  parcel:
+    buffer_m: 7.62          # 25 ft - typical residential front-yard setback
+    label: "Parcel boundary setback"
+    source: "Typical municipal zoning yard setback (front 15-25 ft)"
+  flood:
+    buffer_m: 0.0           # the mapped 1% floodplain itself is the exclusion
+    label: "FEMA 100-yr floodplain (1% SFHA)"
+    source: "FEMA NFHL; SFHA = 1% annual-chance flood hazard"
+  wetland:
+    buffer_m: 30.48         # 100 ft - common vegetated wetland buffer
+    label: "USFWS NWI wetland + buffer"
+    source: "EPA / municipal wetland buffers commonly 50-100 ft"
+  building:
+    buffer_m: 3.05          # 10 ft - side-yard / fire separation
+    label: "Existing building + setback"
+    source: "IBC fire separation / zoning side-yard (~5-10 ft)"
+
+# Order in which constraints claim overlapping area in the breakdown, so the
+# numbers never double-count. The parcel-boundary setback is always applied
+# first; manual carve-outs are always applied last.
+priority: [flood, wetland, building]
+
+options:
+  # Include the 0.2% annual-chance (500-yr) flood fringe as a constraint too.
+  include_flood_500yr: false
+  # Scale buffer distances by sec(latitude) so a "30 m" setback is ~30 m on the
+  # ground despite Web Mercator distance distortion. Area is still reported as
+  # planar EPSG:3857 per the grading spec.
+  latitude_correct_buffers: true
